@@ -1,0 +1,33 @@
+{
+  "parametros": {
+    "intercepto_C": 25.787991659161733,
+    "elevacao_nominal_K": 47.37695444407583,
+    "expoente": 2.2108427001853315,
+    "corrente_nominal_A": 800.0
+  },
+  "metricas": [
+    {
+      "grupo": "ajuste_saudavel",
+      "n_pontos": 4,
+      "mae_C": 0.2564391160034525,
+      "rmse_C": 0.28928288335297203,
+      "erro_max_abs_C": 0.44572065484761936
+    },
+    {
+      "grupo": "avaliacao_saudavel_reservada",
+      "n_pontos": 3,
+      "mae_C": 0.44251749607588664,
+      "rmse_C": 0.44553251779250064,
+      "erro_max_abs_C": 0.5151167311775566
+    }
+  ],
+  "fonte": "O’Reilly (2016), Figura 4-4, p. 51 / PDF 64; traçado digitalizado",
+  "interpretacao": "Ajuste e avaliação estáticos na mesma figura. Não demonstram validação dinâmica ou de outro equipamento.",
+  "ambiente": "Intercepto empírico ajustado; temperatura ambiente original não confirmada.",
+  "faixa_ajuste_A": [
+    0.0,
+    900.0
+  ],
+  "n_de_norma": false,
+  "limiar_estatico_C": 5.0
+}

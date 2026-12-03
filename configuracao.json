@@ -1,0 +1,33 @@
+{
+  "equipamento": {
+    "modelo": "ACTOM V207 — referência experimental da literatura",
+    "corrente_nominal_A": 800.0,
+    "tensao_reportada_kV": 11.0,
+    "referencia": "O'Reilly (2016), páginas impressas 49–51",
+    "limite_referencia_C": 105.0,
+    "origem_limite": "Linha de referência da Figura 4-4; aplicabilidade normativa ao ponto de medição ainda não confirmada."
+  },
+  "simulacao": {
+    "passo_min": 5,
+    "tau_gemeo_min": 45.0,
+    "tau_equipamento_min": 54.0,
+    "origem_tau": "Hipóteses para a prova de conceito dinâmica; não identificadas nos ensaios estáticos. Sensibilidade: 30, 45 e 60 min.",
+    "ruido_sigma_C": 0.5,
+    "semente": 2026,
+    "inicio_falha_h": 10.0,
+    "fator_dissipacao_reduzida": 0.6,
+    "origem_dissipacao": "Hipótese de cenário: condutância térmica reduzida a 60%, mantendo capacidade térmica equivalente.",
+    "rede_aplicacao": "UEA-4 equivalente em pu, média tensão de 11 kV",
+    "regra_perfil": "Retenção de ordem zero dos perfis horários; a integração térmica usa passo de 5 min."
+  },
+  "detector": {
+    "limiar_residuo_C": 5.0,
+    "amostras_consecutivas": 3,
+    "observacao": "Limiar de estudo, não limite normativo. Alerta para desvio térmico positivo persistente; não identifica sozinho a causa física."
+  },
+  "sensibilidade": {
+    "limiares_C": [3.0, 5.0, 8.0],
+    "tau_equipamento_min": [30.0, 45.0, 60.0],
+    "sementes": [101, 202, 303, 404, 505]
+  }
+}

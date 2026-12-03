@@ -1,0 +1,17 @@
+﻿PROJETO ASP — BRANCH DE PROPOSTA
+
+1. Instale Python 3.12 ou 3.13 se ainda não estiver disponível.
+2. Abra INICIAR_PAINEL.bat. O inicializador prepara o ambiente isolado.
+3. Mantenha a janela aberta ou minimizada enquanto usa o painel.
+4. Para recalcular o estudo, abra RECALCULAR_RESULTADOS.bat.
+5. Para rodar os testes, abra TESTAR_PROJETO.bat.
+
+README.md documenta o método, as hipóteses e a instalação com um caminho
+de Python específico. O ambiente .venv é criado em cada máquina.
+
+O estudo usa pontos digitalizados da literatura e observações sintéticas.
+Os CSVs e resultados de exemplo estão incluídos. O PDF da dissertação
+é opcional e pode ser acessado pelo link no painel e no README.
+
+A rede oficial de 138/13,8 kV está preservada. A variante de 11 kV
+continua sendo uma proposta para avaliação da equipe.
