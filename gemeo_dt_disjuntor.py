@@ -14,14 +14,7 @@ from equipamento_simulado import simular_equipamento
 from disjuntor_termico import prever_serie,detectar_serie
 from avaliar_deteccao import metricas_cenario,agregar_sensibilidade
 
-CENARIOS={
- 'DIA_TIPICO':{'nome':'Dia típico — equipamento saudável','perfil':'tipico','falha':'nenhuma','ambiente_extra':0.},
- 'CALOR_EXTREMO':{'nome':'Ambiente +8 °C — equipamento saudável','perfil':'tipico','falha':'nenhuma','ambiente_extra':8.},
- 'CARGA_ELEVADA':{'nome':'Carga elevada — equipamento saudável','perfil':'elevado','falha':'nenhuma','ambiente_extra':0.},
- 'CONTATO_DEGRADADO':{'nome':'Degradação de contato a partir das 10 h','perfil':'elevado','falha':'contato','ambiente_extra':0.},
- 'DISSIPACAO_REDUZIDA':{'nome':'Dissipação reduzida a partir das 10 h','perfil':'elevado','falha':'dissipacao','ambiente_extra':0.},
- 'SOBRECARGA_ISOLADA':{'nome':'Sobrecorrente de 110% — ensaio isolado saudável','perfil':'isolado','falha':'nenhuma','ambiente_extra':0.},
-}
+from cenarios import CENARIOS
 
 def carregar_perfil(nome):
     arquivo='curva_carga_24h.csv' if nome=='tipico' else 'curva_de_carga_24h_sobrecarga.csv'

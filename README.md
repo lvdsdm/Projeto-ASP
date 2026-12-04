@@ -2,15 +2,45 @@
 
 Prova de conceito de detecção de desvios térmicos em um disjuntor, com referência estática de ensaios publicados, aplicação em rede elétrica e observações dinâmicas sintéticas. Esta branch propõe a evolução da primeira entrega de [Projeto-ASP](https://github.com/lvdsdm/Projeto-ASP), mantendo os arquivos do commit-base `2ddb514` em `original/`. A rede oficial UEA-4 permanece preservada. **A variante de aplicação de 11 kV é uma alteração do caso que a equipe precisa avaliar antes de incorporá-la à versão final.**
 
-## Executar no Windows
+## Abrir no Windows ou no Linux
+
+Use **Python 3.12 ou 3.13**. O ponto de entrada comum é `iniciar.py`: ele prepara `.venv`, instala as dependências na primeira execução e inicia o painel. Não depende do Codex nem do PowerShell. É preciso internet para instalar as bibliotecas; os resultados de exemplo já estão incluídos.
+
+| Ação | Windows | Linux |
+|---|---|---|
+| Abrir painel | Duplo clique em `INICIAR_PAINEL.bat` ou `iniciar.bat` | `sh iniciar.sh` |
+| Recalcular resultados | `iniciar.bat recalcular` | `sh iniciar.sh recalcular` |
+| Testar projeto | `iniciar.bat testar` | `sh iniciar.sh testar` |
+| Preparar dependências | `iniciar.bat instalar` | `sh iniciar.sh instalar` |
+
+Também é possível usar diretamente **`python iniciar.py`** em qualquer um dos dois sistemas, substituindo `python` por `python3` se esse for o comando instalado. No Linux, o módulo `venv` pode exigir o pacote `python3-venv` da distribuição. No Windows, selecione a opção de adicionar Python ao PATH durante a instalação.
+
+Para indicar um interpretador específico, execute `"caminho/do/python" iniciar.py`. A pasta `.venv` é local de cada computador: não copie um ambiente de Windows para Linux ou entre instalações de Python.
+
+O endereço local aparece no terminal, por exemplo `http://127.0.0.1:8501`. Mantenha a janela aberta durante o uso; pressione **Ctrl+C** para encerrar. Se não quiser abrir o navegador automaticamente, use `--nao-abrir`. Para escolher uma porta, use `--porta 8512`. Esses argumentos funcionam também com os atalhos `iniciar.bat` e `iniciar.sh`.
+
+## Como ler o painel
+
+1. **Visão geral:** entenda a pergunta e a sequência previsão → sensor simulado → diferença → alerta.
+2. **Explorar um cenário:** leia o que foi alterado, veja o resultado do dia, compare as curvas e inspecione um horário. Passe o mouse nos ícones de ajuda e nos gráficos. Os horários aparecem como `10:35`.
+3. **Comparar cenários:** veja detecções, atrasos, alertas indevidos e temperaturas máximas com o mesmo detector.
+4. **Dados da literatura:** confira a origem das curvas, o ajuste e os limites da evidência disponível.
+5. **Rede elétrica:** veja a origem da corrente, as tensões e os carregamentos, separadamente da detecção térmica.
+6. **Testar o detector:** explore a análise de sensibilidade já calculada. Essa grade é independente dos ajustes exploratórios da lateral.
+
+**Leitura dos gráficos:** verde é a previsão saudável; laranja é o sensor simulado; a diferença `sensor − esperado` é o resíduo. Com margem de 5 °C e persistência de 3 leituras, o alerta exige diferença **maior que 5 °C** em três leituras consecutivas. Com passo de 5 min, há 10 min da primeira à terceira leitura; o atraso contado desde a degradação também inclui o aquecimento até cruzar a margem. A referência absoluta de 105 °C é outro indicador.
+
+Os ajustes da lateral alteram Explorar e Comparar sem sobrescrever resultados. Os botões de exportação dessas páginas levam os ajustes atuais; os downloads chamados **originais** e o recálculo completo usam a configuração salva em `configuracao.json`.
+
+## Atalhos adicionais no Windows
 
 - **INICIAR_PAINEL.bat:** inicia o servidor local e abre o navegador. Mantenha a janela de execução aberta ou minimizada; para encerrar, pressione Ctrl+C nela ou feche-a. Cada nova execução usa uma porta livre.
 - **RECALCULAR_RESULTADOS.bat:** recalibra, confere a rede, simula os seis cenários, executa a sensibilidade e atualiza o relatório.
 - **TESTAR_PROJETO.bat:** executa os testes automatizados.
 
-O inicializador cria `.venv` e instala as dependências se necessário. O servidor escuta somente em `127.0.0.1`; a porta padrão é 8501. Os resultados são incluídos para permitir a exploração imediata do painel. A dissertação é acessível pelos links da fonte pública, sem exigir uma cópia local.
+Os três atalhos chamam o mesmo inicializador Python. O servidor escuta somente em `127.0.0.1`; a porta padrão é a primeira livre entre 8501 e 8510. A dissertação é acessível pelos links da fonte pública, sem exigir uma cópia local.
 
-Para instalar em outra máquina, use Python 3.12 ou 3.13. O inicializador também procura o runtime Python instalado com o Codex. Com outro caminho de Python:
+Para compatibilidade com comandos antigos, `iniciar.ps1` continua aceitando:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar.ps1 -Acao Instalar -PythonPath "C:\caminho\python.exe"
