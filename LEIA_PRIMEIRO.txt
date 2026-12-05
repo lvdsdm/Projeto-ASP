@@ -1,0 +1,31 @@
+﻿PROJETO ASP — BRANCH DE PROPOSTA
+
+1. Instale Python 3.12 ou 3.13 se ainda não estiver disponível.
+2. Windows: abra INICIAR_PAINEL.bat (duplo clique).
+   Linux: abra um terminal nesta pasta e execute: sh iniciar.sh
+   Nos dois sistemas, também pode executar: python iniciar.py
+   (use python3 se esse for o nome do comando instalado).
+3. O ambiente .venv é preparado automaticamente. A primeira instalação
+   precisa de internet. No Linux, pode ser necessário instalar python3-venv.
+4. Mantenha a janela aberta ou minimizada enquanto usa o painel.
+   Para encerrar, pressione Ctrl+C.
+5. Para recalcular: iniciar.bat recalcular (Windows)
+   ou sh iniciar.sh recalcular (Linux).
+6. Para testar: iniciar.bat testar ou sh iniciar.sh testar.
+
+COMECE PELA PÁGINA "VISÃO GERAL" DO PAINEL.
+Depois, clique em "Começar pelo exemplo de contato degradado".
+Verde = esperado saudável. Laranja = sensor simulado.
+Diferença = sensor menos esperado. Ela precisa superar a margem por
+leituras seguidas para confirmar alerta. Passe o mouse nos ícones de
+ajuda e nas curvas; o painel explica cada indicador.
+
+README.md documenta o método, as hipóteses e a instalação com um caminho
+de Python específico. O ambiente .venv é criado em cada máquina.
+
+O estudo usa pontos digitalizados da literatura e observações sintéticas.
+Os CSVs e resultados de exemplo estão incluídos. O PDF da dissertação
+é opcional e pode ser acessado pelo link no painel e no README.
+
+A rede oficial de 138/13,8 kV está preservada. A variante de 11 kV
+continua sendo uma proposta para avaliação da equipe.

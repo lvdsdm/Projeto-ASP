@@ -1,0 +1,68 @@
+{
+  "titulo": "Analysis of medium voltage vacuum switchgear through advanced condition monitoring, trending and diagnostic techniques",
+  "autor": "Jan-Thomas O’Reilly",
+  "ano": 2016,
+  "instituicao": "University of the Witwatersrand",
+  "url_institucional": "https://wiredspace.wits.ac.za/handle/10539/21054",
+  "url_copia_publica": "https://electrical-engineering-portal.com/res/res5/Condition-monitoring-and-diagnostic-techniques-for-mv-vacuum-switchgear.pdf",
+  "sha256_pdf": "3fb64da0ec1d5cc7f4606da045bb88bb52c5481f7d3667fc98a9e0e61d2a405b",
+  "equipamento": "Interruptor a vácuo ACTOM V207",
+  "tensao_reportada_kV": 11,
+  "corrente_nominal_A": 800,
+  "resistencia_nova_especificada_uohm": 22,
+  "paginas_equipamento_pdf": [
+    62,
+    63
+  ],
+  "pagina_curvas_pdf": 64,
+  "pagina_curvas_impressa": 51,
+  "figura": "4-4",
+  "metodo": "Digitalização das curvas vetoriais coloridas do PDF; não são arquivos brutos dos instrumentos.",
+  "eixos_pdf_pt": {
+    "x_0A": 129.6,
+    "x_900A": 416.88,
+    "y_0C": 262.8,
+    "pt_por_C": 1.143
+  },
+  "regra_amostragem": "Mediana dos vértices da curva na janela x-alvo +/- 0.4 pt; grade 0,150,300,450,600,750,900 A. Sem extrapolar a curva que termina antes de 900 A.",
+  "incerteza_adotada_C": 1.0,
+  "incerteza_observacao": "Estimativa de digitalização; não é incerteza metrológica do ensaio original.",
+  "limitacoes": [
+    "A temperatura ambiente dos pontos não foi confirmada. O valor sem corrente serve como intercepto empírico, não como medição independente do ambiente.",
+    "Não há série temporal térmica bruta nem constante de tempo específica do V207 confirmada.",
+    "Os pontos reservados pertencem à mesma figura e não são ensaios independentes de outro equipamento.",
+    "A curva roxa não alcança 900 A; não se criaram pontos além da curva disponível.",
+    "Há diferenças entre os rótulos deslocados, o traçado e a discussão do limite de 105 C. Usou-se o traçado com os eixos regulares; nenhuma conclusão de certificação é extraída.",
+    "O gráfico mede temperatura adjacente aos contatos/terminais, não diretamente o hotspot interno."
+  ],
+  "repositorio_origem": {
+    "url": "https://github.com/lvdsdm/Projeto-ASP",
+    "commit": "2ddb514",
+    "hashes_arquivos_preservados": {
+      "rede_hospedeira.py": "8da3176782c15ac3f83aceaf4b5a429997d91716675f67010e61a98b33dd4289",
+      "disjuntor_termico.py": "80ce0e7c93bcd5fb494955f4993d1e78f3c8258355250fd6479a893c85b57bee",
+      "gemeo_dt_disjuntor.py": "c5bf3bc0fa0495b6b6685074c5f851f65e08c41a5fe171175d1ae34b8dd47a17",
+      "painel_disjuntor.py": "d12321e626ad375e3b6600948fa6bf44c392c072f099d6b832ab3868cc151ae8",
+      "curva_carga_24h.csv": "6d2ffea3bebeb1e202f7e87cc9279e3f75927a4e16f6074e853139793ad2982d",
+      "curva_de_carga_24h_sobrecarga.csv": "c8cb3d06521f75391c2b2e5e59fc2688961aeeeb113ea476343a8708cc748b63",
+      "resultados_disjuntor.csv": "d8b79135d38c45901a41787dccb51588cd680a78c3dbac3651cf800d43922e60"
+    }
+  },
+  "cores_curvas_rgb": {
+    "saudavel": [
+      0.745,
+      0.294,
+      0.282
+    ],
+    "envelhecido": [
+      0.29,
+      0.494,
+      0.733
+    ],
+    "degradado": [
+      0.439,
+      0.188,
+      0.627
+    ]
+  }
+}
